@@ -150,7 +150,7 @@ export default function Overview({ stats, years, totals, topN, onNavigate }) {
                     mt: 0.75,
                     height: 6,
                     borderRadius: 999,
-                    backgroundColor: '#eaecf0',
+                    backgroundColor: colors.rule,
                     '& .MuiLinearProgress-bar': {
                       borderRadius: 999,
                       backgroundColor: accents.primary,

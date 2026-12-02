@@ -1,54 +1,58 @@
 import { createTheme } from '@mui/material/styles'
 
-// Flat accent colors — no gradients or glow anywhere in the UI.
+// Brand-guideline palette. Sky blue stands in for the template's orange.
+// Flat colors only — no gradients, blur or glow.
 export const accents = {
-  primary: '#2563eb',
-  info: '#0284c7',
-  success: '#15803d',
-  warning: '#b45309',
-  neutral: '#475467',
+  sky: '#38BDF8',
+  primary: '#0EA5E9',
+  info: '#0EA5E9',
+  success: '#0F766E',
+  warning: '#0EA5E9',
+  neutral: '#57534E',
+  ink: '#111110',
 }
 
 export const colors = {
-  background: '#f7f8fa',
-  card: '#ffffff',
-  border: '#e4e7ec',
-  text: '#101828',
-  textMuted: '#475467',
-  textDim: '#667085',
+  background: '#F7F5F1',
+  card: '#FFFFFF',
+  border: '#E4E0D8',
+  rule: '#EAE5DC',
+  text: '#111110',
+  textMuted: '#57534E',
+  textDim: '#79756C',
   accent: accents.primary,
-  cyan: accents.info,
-  violet: accents.neutral,
-  pink: accents.warning,
+  cyan: accents.primary,
+  violet: accents.ink,
+  pink: accents.sky,
   green: accents.success,
-  red: '#b42318',
+  red: '#B42318',
 }
 
 const theme = createTheme({
   palette: {
     mode: 'light',
-    primary: { main: accents.primary, contrastText: '#ffffff' },
-    secondary: { main: accents.info },
+    primary: { main: accents.sky, contrastText: accents.ink },
+    secondary: { main: accents.primary, contrastText: '#FFFFFF' },
     success: { main: accents.success },
-    warning: { main: accents.warning },
+    warning: { main: accents.primary },
     error: { main: colors.red },
-    info: { main: accents.info },
+    info: { main: accents.primary },
     background: { default: colors.background, paper: colors.card },
     text: { primary: colors.text, secondary: colors.textMuted },
     divider: colors.border,
   },
   typography: {
-    fontFamily: '"Poppins", "Segoe UI", system-ui, -apple-system, sans-serif',
-    h1: { fontWeight: 600, letterSpacing: '-0.02em' },
-    h2: { fontWeight: 600, letterSpacing: '-0.02em' },
-    h3: { fontWeight: 600, letterSpacing: '-0.01em' },
-    h4: { fontWeight: 600, letterSpacing: '-0.01em' },
-    h5: { fontWeight: 600 },
-    h6: { fontWeight: 600 },
+    fontFamily: '"Inter", "Segoe UI", system-ui, -apple-system, sans-serif',
+    h1: { fontWeight: 700, letterSpacing: '-0.035em' },
+    h2: { fontWeight: 700, letterSpacing: '-0.035em' },
+    h3: { fontWeight: 700, letterSpacing: '-0.03em' },
+    h4: { fontWeight: 700, letterSpacing: '-0.03em' },
+    h5: { fontWeight: 600, letterSpacing: '-0.02em' },
+    h6: { fontWeight: 600, letterSpacing: '-0.02em' },
     button: { textTransform: 'none', fontWeight: 500 },
     caption: { color: colors.textDim },
   },
-  shape: { borderRadius: 12 },
+  shape: { borderRadius: 6 },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
@@ -56,12 +60,11 @@ const theme = createTheme({
           minHeight: '100vh',
           backgroundColor: colors.background,
           backgroundImage: 'none',
+          WebkitFontSmoothing: 'antialiased',
+          textRendering: 'optimizeLegibility',
         },
         '*::-webkit-scrollbar': { width: 8, height: 8 },
-        '*::-webkit-scrollbar-thumb': {
-          backgroundColor: '#d0d5dd',
-          borderRadius: 999,
-        },
+        '*::-webkit-scrollbar-thumb': { backgroundColor: '#D6D1C7', borderRadius: 999 },
         '*::-webkit-scrollbar-track': { backgroundColor: 'transparent' },
       },
     },
@@ -70,24 +73,18 @@ const theme = createTheme({
     },
     MuiButton: {
       defaultProps: { disableElevation: true },
-      styleOverrides: { root: { boxShadow: 'none' } },
+      styleOverrides: { root: { boxShadow: 'none', borderRadius: 6 } },
     },
     MuiChip: {
-      styleOverrides: { root: { fontWeight: 500 } },
+      styleOverrides: { root: { fontWeight: 500, borderRadius: 6 } },
     },
     MuiTooltip: {
       styleOverrides: {
-        tooltip: {
-          backgroundColor: '#101828',
-          fontSize: 12,
-          boxShadow: 'none',
-        },
+        tooltip: { backgroundColor: accents.ink, fontSize: 12, boxShadow: 'none' },
       },
     },
     MuiTableCell: {
-      styleOverrides: {
-        root: { borderBottom: `1px solid ${colors.border}` },
-      },
+      styleOverrides: { root: { borderBottom: `1px solid ${colors.rule}` } },
     },
     MuiSlider: {
       styleOverrides: {

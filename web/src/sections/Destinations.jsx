@@ -72,8 +72,8 @@ export default function Destinations({ stats, topN }) {
                   textTransform: 'none',
                 },
                 '& .MuiToggleButton-root.Mui-selected': {
-                  color: '#fff',
-                  backgroundColor: accents.primary,
+                  color: accents.ink,
+                  backgroundColor: accents.sky,
                   borderColor: accents.primary,
                 },
               }}
@@ -127,7 +127,7 @@ export default function Destinations({ stats, topN }) {
               </TableHead>
               <TableBody>
                 {tableRows.map((row) => (
-                  <TableRow key={row.name} hover sx={{ '&:hover': { backgroundColor: '#f9fafb' } }}>
+                  <TableRow key={row.name} hover sx={{ '&:hover': { backgroundColor: '#FAF8F4' } }}>
                     <TableCell sx={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>{row.name}</TableCell>
                     <TableCell sx={{ fontSize: 12.5 }}>{compact(row.arrivals)}</TableCell>
                     <TableCell sx={{ fontSize: 12.5 }}>{money(row.receipts)}</TableCell>
@@ -149,7 +149,7 @@ export default function Destinations({ stats, topN }) {
                             height: 5,
                             flexGrow: 1,
                             borderRadius: 999,
-                            backgroundColor: '#eaecf0',
+                            backgroundColor: colors.rule,
                             '& .MuiLinearProgress-bar': {
                               borderRadius: 999,
                               backgroundColor: accents.primary,

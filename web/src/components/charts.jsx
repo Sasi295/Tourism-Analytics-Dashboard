@@ -3,16 +3,16 @@ import Chart from 'react-apexcharts'
 import { accents, colors } from '../theme'
 import { compact, money } from '../lib/format'
 
-const fontFamily = 'Poppins, sans-serif'
+const fontFamily = 'Inter, "Segoe UI", sans-serif'
 const axisColor = colors.textDim
-const gridColor = colors.border
+const gridColor = colors.rule
 
 const baseChart = {
   background: 'transparent',
   toolbar: { show: false },
   fontFamily,
   foreColor: axisColor,
-  animations: { enabled: true, speed: 350 },
+  animations: { enabled: true, speed: 300 },
   zoom: { enabled: false },
 }
 
@@ -23,14 +23,14 @@ const axisLabelStyle = {
 }
 
 const flatAxis = {
-  axisBorder: { show: true, color: gridColor },
+  axisBorder: { show: true, color: colors.border },
   axisTicks: { show: false },
   labels: { style: axisLabelStyle },
 }
 
 const legendStyle = {
   labels: { colors: colors.textMuted },
-  markers: { size: 6, strokeWidth: 0, radius: 6 },
+  markers: { size: 6, strokeWidth: 0, radius: 3 },
   itemMargin: { horizontal: 10 },
 }
 
@@ -42,16 +42,16 @@ export function TrendChart({ years }) {
   return (
     <Chart
       type="area"
-      height={320}
+      height={310}
       series={[
         { name: 'Visitor arrivals', data: years.map((entry) => Math.round(entry.arrivals)) },
         { name: 'Visitor departures', data: years.map((entry) => Math.round(entry.departures)) },
       ]}
       options={{
         chart: { ...baseChart, type: 'area' },
-        colors: [accents.primary, accents.info],
+        colors: [accents.ink, accents.sky],
         stroke: { curve: 'straight', width: 2 },
-        fill: { type: 'solid', opacity: 0.08 },
+        fill: { type: 'solid', opacity: 0.06 },
         grid: {
           borderColor: gridColor,
           strokeDashArray: 0,
@@ -69,7 +69,7 @@ export function TrendChart({ years }) {
   )
 }
 
-export function HorizontalBar({ items, valueFormatter = compact, color = accents.primary, height, label = 'Value' }) {
+export function HorizontalBar({ items, valueFormatter = compact, color = accents.sky, height, label = 'Value' }) {
   if (!items.length) {
     return <EmptyState />
   }
@@ -82,7 +82,7 @@ export function HorizontalBar({ items, valueFormatter = compact, color = accents
       options={{
         chart: { ...baseChart, type: 'bar' },
         plotOptions: {
-          bar: { horizontal: true, borderRadius: 3, borderRadiusApplication: 'end', barHeight: '52%' },
+          bar: { horizontal: true, borderRadius: 2, borderRadiusApplication: 'end', barHeight: '52%' },
         },
         colors: [color],
         stroke: { width: 0 },
@@ -102,7 +102,7 @@ export function HorizontalBar({ items, valueFormatter = compact, color = accents
         xaxis: {
           categories: items.map((item) => item.name),
           labels: { ...axisLabelStyle, formatter: (value) => valueFormatter(value) },
-          axisBorder: { show: true, color: gridColor },
+          axisBorder: { show: true, color: colors.border },
           axisTicks: { show: false },
         },
         yaxis: {
@@ -115,9 +115,7 @@ export function HorizontalBar({ items, valueFormatter = compact, color = accents
 }
 
 export function SeasonalityChart({ values, peakIndex, height = 300 }) {
-  const palette = values.map((_, index) =>
-    index === peakIndex ? accents.primary : '#c3d4f7',
-  )
+  const palette = values.map((_, index) => (index === peakIndex ? accents.primary : '#BAE6FD'))
 
   return (
     <Chart
@@ -126,7 +124,7 @@ export function SeasonalityChart({ values, peakIndex, height = 300 }) {
       series={[{ name: 'Estimated arrivals', data: values.map((value) => Math.round(value || 0)) }]}
       options={{
         chart: { ...baseChart, type: 'bar' },
-        plotOptions: { bar: { distributed: true, borderRadius: 3, columnWidth: '50%' } },
+        plotOptions: { bar: { distributed: true, borderRadius: 2, columnWidth: '50%' } },
         colors: palette,
         fill: { type: 'solid', opacity: 1 },
         stroke: { width: 0 },
@@ -140,7 +138,7 @@ export function SeasonalityChart({ values, peakIndex, height = 300 }) {
         xaxis: {
           categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
           labels: axisLabelStyle,
-          axisBorder: { show: true, color: gridColor },
+          axisBorder: { show: true, color: colors.border },
           axisTicks: { show: false },
         },
         yaxis: { labels: { ...axisLabelStyle, formatter: (value) => compact(value) } },
@@ -164,7 +162,7 @@ export function GrowthChart({ items, height }) {
       ]}
       options={{
         chart: { ...baseChart, type: 'bar' },
-        plotOptions: { bar: { horizontal: true, borderRadius: 3, barHeight: '52%', distributed: true } },
+        plotOptions: { bar: { horizontal: true, borderRadius: 2, barHeight: '52%', distributed: true } },
         colors: palette,
         stroke: { width: 0 },
         dataLabels: {
@@ -183,7 +181,7 @@ export function GrowthChart({ items, height }) {
         xaxis: {
           categories: sorted.map((item) => item.name),
           labels: { ...axisLabelStyle, formatter: (value) => `${value.toFixed(0)}%` },
-          axisBorder: { show: true, color: gridColor },
+          axisBorder: { show: true, color: colors.border },
           axisTicks: { show: false },
         },
         yaxis: { labels: { style: { ...axisLabelStyle, fontSize: '11.5px' }, maxWidth: 140 } },
@@ -205,13 +203,13 @@ export function BubbleChart({ items }) {
   return (
     <Chart
       type="bubble"
-      height={360}
+      height={350}
       series={[{ name: 'Countries', data }]}
       options={{
         chart: { ...baseChart, type: 'bubble' },
-        colors: [accents.primary],
-        fill: { opacity: 0.35 },
-        stroke: { width: 1, colors: ['#ffffff'] },
+        colors: [accents.sky],
+        fill: { opacity: 0.45 },
+        stroke: { width: 1, colors: ['#FFFFFF'] },
         markers: { size: 3 },
         grid: {
           borderColor: gridColor,
@@ -221,7 +219,7 @@ export function BubbleChart({ items }) {
         xaxis: {
           tickAmount: 6,
           labels: { ...axisLabelStyle, formatter: (value) => `${Number(value).toFixed(0)}%` },
-          axisBorder: { show: true, color: gridColor },
+          axisBorder: { show: true, color: colors.border },
           axisTicks: { show: false },
           title: {
             text: 'Tourism exports (% of total exports)',
@@ -237,7 +235,7 @@ export function BubbleChart({ items }) {
           theme: 'light',
           custom: ({ dataPointIndex, w }) => {
             const point = w.globals.initialSeries[0].data[dataPointIndex]
-            return `<div style="padding:8px 12px;font-family:Poppins;font-size:12px;color:#101828">
+            return `<div style="padding:8px 12px;font-family:Inter;font-size:12px;color:#111110">
               <div style="font-weight:600;margin-bottom:4px">${point.name}</div>
               <div>Tourism exports: ${point.x.toFixed(1)}%</div>
               <div>Unemployment: ${point.y.toFixed(1)}%</div>

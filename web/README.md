@@ -1,10 +1,12 @@
 # Tourism Vision Dashboard
 
-A React + MUI rebuild of the Tourism Analytics dashboard, styled with the
-[Vision UI Dashboard](https://www.creative-tim.com/product/vision-ui-dashboard-react)
-design language: dark gradient canvas, glass cards, gradient accents and
-ApexCharts. It reads the same dataset as the Streamlit app in
-`../tourism_dashboard/` and computes every figure from it — no invented numbers.
+A React + MUI rebuild of the Tourism Analytics dashboard, following the
+[Straightforward Brand Guidelines](https://www.figma.com/community/file/1498061139983086023/straightforward-brand-guidelines)
+system: warm paper background, near-black ink, hairline rules, tight headings and
+one accent colour — sky blue (`#38BDF8` / `#0EA5E9`) in place of the template's
+orange. Flat surfaces only, no gradients, blur or glow. It reads the same dataset
+as the Streamlit app in `../tourism_dashboard/` and computes every figure from it
+— no invented numbers.
 
 ## Why a separate app
 

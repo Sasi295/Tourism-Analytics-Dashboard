@@ -42,12 +42,12 @@ export default function DataExplorer({ rows, years, totals, onExport }) {
             <Chip
               size="small"
               label={`${compact(totals.arrivals)} arrivals`}
-              sx={{ backgroundColor: '#eff8ff', color: '#175cd3', fontSize: 11 }}
+              sx={{ backgroundColor: '#E0F2FE', color: '#0369A1', fontSize: 11 }}
             />
             <Chip
               size="small"
               label={`${money(totals.receipts)} receipts`}
-              sx={{ backgroundColor: '#f2f4f7', color: '#344054', fontSize: 11 }}
+              sx={{ backgroundColor: '#F1EEE7', color: '#3F3B33', fontSize: 11 }}
             />
             <Button
               size="small"
@@ -55,11 +55,12 @@ export default function DataExplorer({ rows, years, totals, onExport }) {
               startIcon={<DownloadRoundedIcon sx={{ fontSize: 16 }} />}
               onClick={onExport}
               sx={{
-                backgroundColor: accents.primary,
+                backgroundColor: accents.sky,
+                color: accents.ink,
                 fontSize: 11.5,
                 px: 1.75,
                 py: 0.75,
-                '&:hover': { backgroundColor: '#1d4ed8' },
+                '&:hover': { backgroundColor: '#7DD3FC' },
               }}
             >
               Download CSV
@@ -158,7 +159,7 @@ export default function DataExplorer({ rows, years, totals, onExport }) {
               sx={{
                 p: 1.5,
                 borderRadius: '12px',
-                backgroundColor: '#f9fafb',
+                backgroundColor: '#FAF8F4',
                 border: `1px solid ${colors.border}`,
               }}
             >

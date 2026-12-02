@@ -43,7 +43,7 @@ export function GlassCard({ children, sx = {}, p = 3, ...rest }) {
       sx={{
         backgroundColor: colors.card,
         border: `1px solid ${colors.border}`,
-        borderRadius: '14px',
+        borderRadius: '6px',
         boxShadow: 'none',
         height: '100%',
         p,
@@ -130,14 +130,14 @@ export function KpiCard({ label, value, hint, delta, icon, accent = accents.prim
         <Box
           sx={{
             flex: '0 0 auto',
-            width: 38,
-            height: 38,
-            borderRadius: '10px',
+            width: 36,
+            height: 36,
+            borderRadius: '4px',
             backgroundColor: accent,
             display: 'grid',
             placeItems: 'center',
-            color: '#fff',
-            '& svg': { fontSize: 19 },
+            color: accents.ink,
+            '& svg': { fontSize: 18 },
           }}
         >
           {icon}
@@ -235,7 +235,7 @@ function FilterPanel({
                 label={option}
                 size="small"
                 {...tagProps}
-                sx={{ backgroundColor: '#f2f4f7', color: '#344054', fontSize: 11 }}
+                sx={{ backgroundColor: '#F1EEE7', color: '#3F3B33', fontSize: 11 }}
               />
             )
           })
@@ -307,15 +307,15 @@ export function SidebarContent({ section, setSection, filters }) {
       <Stack direction="row" alignItems="center" spacing={1.25} sx={{ px: 2.5, py: 2.5 }}>
         <Box
           sx={{
-            width: 38,
-            height: 38,
-            borderRadius: '10px',
-            backgroundColor: accents.primary,
+            width: 36,
+            height: 36,
+            borderRadius: '4px',
+            backgroundColor: accents.sky,
             display: 'grid',
             placeItems: 'center',
           }}
         >
-          <PublicRoundedIcon sx={{ color: '#fff', fontSize: 20 }} />
+          <PublicRoundedIcon sx={{ color: accents.ink, fontSize: 19 }} />
         </Box>
         <Box>
           <Typography sx={{ fontSize: 12.5, fontWeight: 600, letterSpacing: '0.04em', color: colors.text }}>
@@ -335,14 +335,14 @@ export function SidebarContent({ section, setSection, filters }) {
               key={item.id}
               onClick={() => setSection(item.id)}
               sx={{
-                borderRadius: '8px',
+                borderRadius: '4px',
                 mb: 0.5,
                 py: 0.9,
-                backgroundColor: active ? '#eff4ff' : 'transparent',
-                '&:hover': { backgroundColor: active ? '#eff4ff' : '#f9fafb' },
+                backgroundColor: active ? '#E0F2FE' : 'transparent',
+                '&:hover': { backgroundColor: active ? '#E0F2FE' : '#FAF8F4' },
               }}
             >
-              <ListItemIcon sx={{ minWidth: 32, color: active ? accents.primary : colors.textDim }}>
+              <ListItemIcon sx={{ minWidth: 32, color: active ? '#0284C7' : colors.textDim }}>
                 {item.icon}
               </ListItemIcon>
               <ListItemText
@@ -350,7 +350,7 @@ export function SidebarContent({ section, setSection, filters }) {
                 primaryTypographyProps={{
                   fontSize: 12.5,
                   fontWeight: active ? 600 : 400,
-                  color: active ? accents.primary : colors.textMuted,
+                  color: active ? colors.text : colors.textMuted,
                 }}
               />
             </ListItemButton>
@@ -438,7 +438,7 @@ export function TopBar({ title, subtitle, onMenu, action }) {
           sx={{
             px: 2,
             py: 0.9,
-            borderRadius: '8px',
+            borderRadius: '4px',
             backgroundColor: '#fff',
             border: `1px solid ${colors.border}`,
           }}

@@ -163,11 +163,12 @@ export default function App() {
               startIcon={<DownloadRoundedIcon sx={{ fontSize: 16 }} />}
               onClick={exportCsv}
               sx={{
-                backgroundColor: accents.primary,
+                backgroundColor: accents.sky,
+                color: accents.ink,
                 fontSize: 12,
                 px: 2,
                 py: 1,
-                '&:hover': { backgroundColor: '#1d4ed8' },
+                '&:hover': { backgroundColor: '#7DD3FC' },
               }}
             >
               Export CSV
@@ -182,9 +183,9 @@ export default function App() {
             sx={{
               mb: 2.5,
               fontSize: 12,
-              borderColor: '#fedf89',
-              color: '#93370d',
-              backgroundColor: '#fffaeb',
+              borderColor: colors.border,
+              color: colors.textMuted,
+              backgroundColor: '#FAF8F4',
             }}
           >
             No destinations selected. Open the filters and add at least one country, or press
@@ -215,7 +216,7 @@ export default function App() {
           sx={{ mt: 4, pt: 2.5, borderTop: `1px solid ${colors.border}` }}
         >
           <Typography sx={{ fontSize: 11, color: colors.textDim }}>
-            Built with React, MUI and ApexCharts · Vision UI design language
+            Built with React, MUI and ApexCharts · Brand-guideline theme, sky blue accent
           </Typography>
           <Typography sx={{ fontSize: 11, color: colors.textDim }}>
             Data: World Tourism & Economy dataset, 1999–{YEAR_MAX} · Monthly values are estimates
