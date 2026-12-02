@@ -1,0 +1,27 @@
+{
+  "name": "tourism-vision-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tourism Analytics Dashboard rebuilt with React, MUI and the Vision UI Dashboard design language.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "export:data": "python scripts/export_data.py"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.4",
+    "@emotion/styled": "^11.11.5",
+    "@mui/icons-material": "^5.15.20",
+    "@mui/material": "^5.15.20",
+    "apexcharts": "^4.0.0",
+    "react": "^18.3.1",
+    "react-apexcharts": "^1.9.0",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.3.1"
+  }
+}
