@@ -72,7 +72,7 @@ export default function Economy({ stats }) {
                         textTransform: 'uppercase',
                         color: colors.textDim,
                         fontWeight: 600,
-                        backgroundColor: 'rgba(17, 25, 55, 0.98)',
+                        backgroundColor: '#fff',
                         whiteSpace: 'nowrap',
                       }}
                     >
@@ -85,7 +85,7 @@ export default function Economy({ stats }) {
                 {tableRows.map((row) => (
                   <TableRow key={row.name} hover>
                     <TableCell sx={{ fontSize: 12.5 }}>{row.name}</TableCell>
-                    <TableCell sx={{ fontSize: 12.5, color: colors.cyan, fontWeight: 600 }}>
+                    <TableCell sx={{ fontSize: 12.5, color: colors.accent, fontWeight: 600 }}>
                       {percent(row.exportsAvg)}
                     </TableCell>
                     <TableCell sx={{ fontSize: 12.5 }}>{percent(row.unemploymentAvg)}</TableCell>
@@ -138,7 +138,7 @@ export default function Economy({ stats }) {
                   <TableCell sx={{ fontSize: 12.5 }}>{money(row.gdpAvg)}</TableCell>
                   <TableCell sx={{ fontSize: 12.5 }}>{percent(row.inflationAvg)}</TableCell>
                   <TableCell sx={{ fontSize: 12.5 }}>{percent(row.unemploymentAvg)}</TableCell>
-                  <TableCell sx={{ fontSize: 12.5, color: colors.cyan }}>
+                  <TableCell sx={{ fontSize: 12.5, color: colors.accent }}>
                     {percent(row.exportsAvg)}
                   </TableCell>
                   <TableCell sx={{ fontSize: 12.5 }}>{money(row.revenuePerVisitor)}</TableCell>

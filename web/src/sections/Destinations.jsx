@@ -14,7 +14,7 @@ import {
 } from '@mui/material'
 import { GlassCard, SectionHeading } from '../components/Layout'
 import { GrowthChart, HorizontalBar } from '../components/charts'
-import { colors } from '../theme'
+import { accents, colors } from '../theme'
 import { compact, money, number, signedPercent } from '../lib/format'
 
 const METRICS = {
@@ -68,13 +68,13 @@ export default function Destinations({ stats, topN }) {
                   py: 0.6,
                   fontSize: 11.5,
                   color: colors.textMuted,
-                  border: '1px solid rgba(255,255,255,0.14)',
+                  border: `1px solid ${colors.border}`,
                   textTransform: 'none',
                 },
                 '& .MuiToggleButton-root.Mui-selected': {
                   color: '#fff',
-                  background: 'linear-gradient(310deg, #7928CA 0%, #FF0080 100%)',
-                  borderColor: 'transparent',
+                  backgroundColor: accents.primary,
+                  borderColor: accents.primary,
                 },
               }}
             >
@@ -86,8 +86,7 @@ export default function Destinations({ stats, topN }) {
         <HorizontalBar
           items={ranking}
           valueFormatter={METRICS[metric].format}
-          gradientFrom="#2152FF"
-          gradientTo="#21D4FD"
+                      color={accents.info}
           label={METRICS[metric].label}
           height={Math.max(280, ranking.length * 30 + 90)}
         />
@@ -128,7 +127,7 @@ export default function Destinations({ stats, topN }) {
               </TableHead>
               <TableBody>
                 {tableRows.map((row) => (
-                  <TableRow key={row.name} hover sx={{ '&:hover': { backgroundColor: 'rgba(255,255,255,0.03)' } }}>
+                  <TableRow key={row.name} hover sx={{ '&:hover': { backgroundColor: '#f9fafb' } }}>
                     <TableCell sx={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>{row.name}</TableCell>
                     <TableCell sx={{ fontSize: 12.5 }}>{compact(row.arrivals)}</TableCell>
                     <TableCell sx={{ fontSize: 12.5 }}>{money(row.receipts)}</TableCell>
@@ -136,7 +135,7 @@ export default function Destinations({ stats, topN }) {
                     <TableCell
                       sx={{
                         fontSize: 12.5,
-                        color: row.growth == null ? colors.textDim : row.growth >= 0 ? '#9df06a' : '#ff8f9c',
+                        color: row.growth == null ? colors.textDim : row.growth >= 0 ? colors.green : colors.red,
                       }}
                     >
                       {row.growth == null ? '—' : signedPercent(row.growth)}
@@ -150,10 +149,10 @@ export default function Destinations({ stats, topN }) {
                             height: 5,
                             flexGrow: 1,
                             borderRadius: 999,
-                            backgroundColor: 'rgba(255,255,255,0.08)',
+                            backgroundColor: '#eaecf0',
                             '& .MuiLinearProgress-bar': {
                               borderRadius: 999,
-                              background: 'linear-gradient(310deg, #2152FF 0%, #21D4FD 100%)',
+                              backgroundColor: accents.primary,
                             },
                           }}
                         />

@@ -13,7 +13,7 @@ import {
 } from '@mui/material'
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded'
 import { GlassCard, SectionHeading } from '../components/Layout'
-import { colors, gradients } from '../theme'
+import { accents, colors } from '../theme'
 import { compact, money, number, percent } from '../lib/format'
 import { countries } from '../lib/data'
 
@@ -42,12 +42,12 @@ export default function DataExplorer({ rows, years, totals, onExport }) {
             <Chip
               size="small"
               label={`${compact(totals.arrivals)} arrivals`}
-              sx={{ backgroundColor: 'rgba(33,212,253,0.12)', color: '#9fe8ff', fontSize: 11 }}
+              sx={{ backgroundColor: '#eff8ff', color: '#175cd3', fontSize: 11 }}
             />
             <Chip
               size="small"
               label={`${money(totals.receipts)} receipts`}
-              sx={{ backgroundColor: 'rgba(255,0,128,0.12)', color: '#ff9ecb', fontSize: 11 }}
+              sx={{ backgroundColor: '#f2f4f7', color: '#344054', fontSize: 11 }}
             />
             <Button
               size="small"
@@ -55,11 +55,11 @@ export default function DataExplorer({ rows, years, totals, onExport }) {
               startIcon={<DownloadRoundedIcon sx={{ fontSize: 16 }} />}
               onClick={onExport}
               sx={{
-                background: gradients.primary,
+                backgroundColor: accents.primary,
                 fontSize: 11.5,
                 px: 1.75,
                 py: 0.75,
-                '&:hover': { filter: 'brightness(1.1)' },
+                '&:hover': { backgroundColor: '#1d4ed8' },
               }}
             >
               Download CSV
@@ -97,7 +97,7 @@ export default function DataExplorer({ rows, years, totals, onExport }) {
                       textTransform: 'uppercase',
                       color: colors.textDim,
                       fontWeight: 600,
-                      backgroundColor: 'rgba(17, 25, 55, 0.98)',
+                      backgroundColor: '#fff',
                       whiteSpace: 'nowrap',
                     }}
                   >
@@ -158,8 +158,8 @@ export default function DataExplorer({ rows, years, totals, onExport }) {
               sx={{
                 p: 1.5,
                 borderRadius: '12px',
-                backgroundColor: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.06)',
+                backgroundColor: '#f9fafb',
+                border: `1px solid ${colors.border}`,
               }}
             >
               <Typography sx={{ fontSize: 12.5, fontWeight: 600 }}>{term}</Typography>

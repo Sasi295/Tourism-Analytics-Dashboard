@@ -6,7 +6,7 @@ import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded'
 import SavingsRoundedIcon from '@mui/icons-material/SavingsRounded'
 import { GlassCard, KpiCard, SectionHeading } from '../components/Layout'
 import { HorizontalBar, TrendChart } from '../components/charts'
-import { colors, gradients } from '../theme'
+import { accents, colors } from '../theme'
 import { compact, money, number, percent } from '../lib/format'
 
 function deltaBetween(series, key) {
@@ -67,9 +67,9 @@ export default function Overview({ stats, years, totals, topN, onNavigate }) {
           delta={arrivalsDelta}
           hint={rangeLabel}
           icon={<PeopleAltRoundedIcon />}
-          gradient={gradients.info}
+          accent={accents.info}
           sparkData={years.map((entry) => Math.round(entry.arrivals))}
-          sparkColor="#21D4FD"
+          sparkColor={accents.info}
         />
         <KpiCard
           label="Tourism income"
@@ -77,16 +77,16 @@ export default function Overview({ stats, years, totals, topN, onNavigate }) {
           delta={receiptsDelta}
           hint={rangeLabel}
           icon={<PaidRoundedIcon />}
-          gradient={gradients.primary}
+          accent={accents.primary}
           sparkData={years.map((entry) => Math.round(entry.receipts))}
-          sparkColor="#c46bff"
+          sparkColor={accents.primary}
         />
         <KpiCard
           label="Most visited"
           value={totals.topCountry ? totals.topCountry.name : '—'}
           hint={topShare != null ? `${percent(topShare)} of arrivals in view` : 'no data'}
           icon={<EmojiEventsRoundedIcon />}
-          gradient={gradients.warning}
+          accent={accents.warning}
         />
         <KpiCard
           label="Income per visitor"
@@ -94,9 +94,9 @@ export default function Overview({ stats, years, totals, topN, onNavigate }) {
           delta={perVisitorDelta}
           hint={rangeLabel}
           icon={<SavingsRoundedIcon />}
-          gradient={gradients.success}
+          accent={accents.success}
           sparkData={revenuePerVisitor.map((value) => Number(value.toFixed(2)))}
-          sparkColor="#98EC2D"
+          sparkColor={accents.success}
         />
       </Box>
 
@@ -150,10 +150,10 @@ export default function Overview({ stats, years, totals, topN, onNavigate }) {
                     mt: 0.75,
                     height: 6,
                     borderRadius: 999,
-                    backgroundColor: 'rgba(255,255,255,0.08)',
+                    backgroundColor: '#eaecf0',
                     '& .MuiLinearProgress-bar': {
                       borderRadius: 999,
-                      background: gradients.info,
+                      backgroundColor: accents.primary,
                     },
                   }}
                 />
@@ -183,8 +183,7 @@ export default function Overview({ stats, years, totals, topN, onNavigate }) {
           <HorizontalBar
             items={revenueItems}
             valueFormatter={money}
-            gradientFrom="#7928CA"
-            gradientTo="#FF0080"
+            color={accents.primary}
             label="Receipts"
             height={Math.max(240, revenueItems.length * 28 + 80)}
           />
@@ -198,8 +197,7 @@ export default function Overview({ stats, years, totals, topN, onNavigate }) {
           <HorizontalBar
             items={spendingItems}
             valueFormatter={(value) => `${Number(value).toFixed(1)}%`}
-            gradientFrom="#F53939"
-            gradientTo="#FB8C00"
+            color={accents.warning}
             label="Share of GDP"
             height={Math.max(240, spendingItems.length * 28 + 80)}
           />

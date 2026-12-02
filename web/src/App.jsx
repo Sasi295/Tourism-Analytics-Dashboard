@@ -20,7 +20,7 @@ import {
   yearlySeries,
 } from './lib/data'
 import { downloadCsv } from './lib/format'
-import { colors, gradients } from './theme'
+import { accents, colors } from './theme'
 
 const SECTION_COPY = {
   overview: {
@@ -163,12 +163,11 @@ export default function App() {
               startIcon={<DownloadRoundedIcon sx={{ fontSize: 16 }} />}
               onClick={exportCsv}
               sx={{
-                background: gradients.primary,
+                backgroundColor: accents.primary,
                 fontSize: 12,
                 px: 2,
                 py: 1,
-                boxShadow: '0 10px 24px rgba(255,0,128,0.28)',
-                '&:hover': { filter: 'brightness(1.1)' },
+                '&:hover': { backgroundColor: '#1d4ed8' },
               }}
             >
               Export CSV
@@ -183,9 +182,9 @@ export default function App() {
             sx={{
               mb: 2.5,
               fontSize: 12,
-              borderColor: 'rgba(251, 177, 64, 0.4)',
-              color: colors.textMuted,
-              backgroundColor: 'rgba(251, 177, 64, 0.08)',
+              borderColor: '#fedf89',
+              color: '#93370d',
+              backgroundColor: '#fffaeb',
             }}
           >
             No destinations selected. Open the filters and add at least one country, or press
@@ -213,7 +212,7 @@ export default function App() {
           direction={{ xs: 'column', sm: 'row' }}
           justifyContent="space-between"
           spacing={1}
-          sx={{ mt: 4, pt: 2.5, borderTop: '1px solid rgba(255,255,255,0.08)' }}
+          sx={{ mt: 4, pt: 2.5, borderTop: `1px solid ${colors.border}` }}
         >
           <Typography sx={{ fontSize: 11, color: colors.textDim }}>
             Built with React, MUI and ApexCharts · Vision UI design language

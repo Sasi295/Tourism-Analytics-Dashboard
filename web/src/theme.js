@@ -1,88 +1,98 @@
 import { createTheme } from '@mui/material/styles'
 
-// Vision UI Dashboard palette and typography, applied as an MUI dark theme.
-export const gradients = {
-  primary: 'linear-gradient(310deg, #7928CA 0%, #FF0080 100%)',
-  info: 'linear-gradient(310deg, #2152FF 0%, #21D4FD 100%)',
-  success: 'linear-gradient(310deg, #17AD37 0%, #98EC2D 100%)',
-  warning: 'linear-gradient(310deg, #F53939 0%, #FB8C00 100%)',
-  dark: 'linear-gradient(310deg, #141727 0%, #3A416F 100%)',
+// Flat accent colors — no gradients or glow anywhere in the UI.
+export const accents = {
+  primary: '#2563eb',
+  info: '#0284c7',
+  success: '#15803d',
+  warning: '#b45309',
+  neutral: '#475467',
 }
 
 export const colors = {
-  background: '#0b1437',
-  card: 'rgba(17, 25, 55, 0.72)',
-  border: 'rgba(255, 255, 255, 0.14)',
-  text: '#ffffff',
-  textMuted: 'rgba(255, 255, 255, 0.68)',
-  textDim: 'rgba(255, 255, 255, 0.45)',
-  cyan: '#21D4FD',
-  violet: '#7928CA',
-  pink: '#FF0080',
-  green: '#98EC2D',
-  red: '#F53939',
+  background: '#f7f8fa',
+  card: '#ffffff',
+  border: '#e4e7ec',
+  text: '#101828',
+  textMuted: '#475467',
+  textDim: '#667085',
+  accent: accents.primary,
+  cyan: accents.info,
+  violet: accents.neutral,
+  pink: accents.warning,
+  green: accents.success,
+  red: '#b42318',
 }
 
 const theme = createTheme({
   palette: {
-    mode: 'dark',
-    primary: { main: '#7928CA', light: '#b06bff', contrastText: '#fff' },
-    secondary: { main: '#21D4FD' },
-    success: { main: '#41d16b' },
-    warning: { main: '#fbb140' },
-    error: { main: '#ff5d6c' },
-    info: { main: '#4c8dff' },
-    background: { default: colors.background, paper: 'rgba(17, 25, 55, 0.9)' },
+    mode: 'light',
+    primary: { main: accents.primary, contrastText: '#ffffff' },
+    secondary: { main: accents.info },
+    success: { main: accents.success },
+    warning: { main: accents.warning },
+    error: { main: colors.red },
+    info: { main: accents.info },
+    background: { default: colors.background, paper: colors.card },
     text: { primary: colors.text, secondary: colors.textMuted },
-    divider: 'rgba(255, 255, 255, 0.12)',
+    divider: colors.border,
   },
   typography: {
     fontFamily: '"Poppins", "Segoe UI", system-ui, -apple-system, sans-serif',
-    h1: { fontWeight: 700, letterSpacing: '-0.02em' },
-    h2: { fontWeight: 700, letterSpacing: '-0.02em' },
+    h1: { fontWeight: 600, letterSpacing: '-0.02em' },
+    h2: { fontWeight: 600, letterSpacing: '-0.02em' },
     h3: { fontWeight: 600, letterSpacing: '-0.01em' },
     h4: { fontWeight: 600, letterSpacing: '-0.01em' },
     h5: { fontWeight: 600 },
     h6: { fontWeight: 600 },
-    button: { textTransform: 'none', fontWeight: 600 },
+    button: { textTransform: 'none', fontWeight: 500 },
     caption: { color: colors.textDim },
   },
-  shape: { borderRadius: 16 },
+  shape: { borderRadius: 12 },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
         body: {
           minHeight: '100vh',
           backgroundColor: colors.background,
-          backgroundImage: [
-            'radial-gradient(circle at 12% -10%, rgba(121, 40, 202, 0.55) 0%, rgba(11, 20, 55, 0) 42%)',
-            'radial-gradient(circle at 92% 0%, rgba(33, 212, 253, 0.28) 0%, rgba(11, 20, 55, 0) 38%)',
-            'radial-gradient(circle at 50% 110%, rgba(255, 0, 128, 0.22) 0%, rgba(11, 20, 55, 0) 48%)',
-          ].join(','),
-          backgroundAttachment: 'fixed',
+          backgroundImage: 'none',
         },
         '*::-webkit-scrollbar': { width: 8, height: 8 },
         '*::-webkit-scrollbar-thumb': {
-          backgroundColor: 'rgba(255,255,255,0.18)',
+          backgroundColor: '#d0d5dd',
           borderRadius: 999,
         },
         '*::-webkit-scrollbar-track': { backgroundColor: 'transparent' },
       },
     },
-    MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
+    MuiPaper: {
+      styleOverrides: { root: { backgroundImage: 'none', boxShadow: 'none' } },
+    },
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: { root: { boxShadow: 'none' } },
+    },
+    MuiChip: {
+      styleOverrides: { root: { fontWeight: 500 } },
+    },
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
-          backgroundColor: 'rgba(15, 23, 42, 0.95)',
-          border: '1px solid rgba(255,255,255,0.12)',
+          backgroundColor: '#101828',
           fontSize: 12,
+          boxShadow: 'none',
         },
       },
     },
-    MuiChip: { styleOverrides: { root: { fontWeight: 500 } } },
     MuiTableCell: {
       styleOverrides: {
-        root: { borderBottom: '1px solid rgba(255,255,255,0.07)' },
+        root: { borderBottom: `1px solid ${colors.border}` },
+      },
+    },
+    MuiSlider: {
+      styleOverrides: {
+        root: { color: accents.primary },
+        thumb: { boxShadow: 'none' },
       },
     },
   },
